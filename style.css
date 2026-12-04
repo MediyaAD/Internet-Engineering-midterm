@@ -1,0 +1,497 @@
+/* تنظیمات پایه صفحه و رنگ‌های اصلی */
+:root {
+  font-family: "Vazirmatn", sans-serif;
+  color: #17243a;
+  background: #edf2f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --surface: #ffffff;
+  --muted: #718096;
+  --primary: #2867c7;
+  --border: #e6ebf2;
+  --shadow: 0 16px 45px rgba(35, 57, 87, 0.08);
+}
+
+/* یکسان‌سازی ابعاد عناصر */
+* {
+  box-sizing: border-box;
+}
+
+/* ظاهر کلی صفحه و تغییر پس‌زمینه بر اساس شب یا روز */
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 42px 20px;
+  background: linear-gradient(145deg, #eef5ff, #f5f7fb 55%, #eaf0f8);
+  transition: background 0.25s ease;
+}
+
+body.is-night {
+  background: linear-gradient(145deg, #18263d, #25344d 55%, #34445e);
+}
+
+/* محدود کردن عرض محتوای اصلی */
+.page-container {
+  width: min(100%, 980px);
+  margin: 0 auto;
+}
+
+/* چیدمان عنوان و ... بالای صفحه */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  place-items: center;
+  border-radius: 18px;
+  background: #fff;
+  color: #f0a52c;
+  box-shadow: var(--shadow);
+  font-size: 30px;
+}
+
+.eyebrow,
+.section-kicker {
+  margin: 0 0 4px;
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 4vw, 2rem);
+  font-weight: 800;
+}
+
+.header-description {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* ظاهر پنل جست‌وجوی شهر */
+.search-panel {
+  padding: 22px;
+  border: 1px solid rgba(230, 235, 242, 0.9);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.search-panel h2,
+.forecast-heading h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.search-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #dce3ed;
+  border-radius: 12px;
+  outline: none;
+  background: #fbfcfe;
+  color: inherit;
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-form input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(40, 103, 199, 0.12);
+}
+
+.search-form button {
+  flex: 0 0 auto;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.search-form button:hover {
+  transform: translateY(-1px);
+}
+
+.search-form button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+/* نمایش پیام‌های راهنما و خطا */
+.message,
+.page-message {
+  min-height: 24px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.message.error,
+.page-message.error {
+  color: #c33f45;
+}
+
+/* چیدمان گزینه‌های پیدا شده در جست‌وجو */
+.search-results {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.result-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fbfcff;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: right;
+}
+
+.result-button:hover {
+  border-color: #9bb9e7;
+  background: #f3f7ff;
+}
+
+.result-name {
+  font-weight: 700;
+}
+
+.result-location {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* فاصله‌گذاری بخش اطلاعات آب‌وهوا */
+.weather-section {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.weather-section[hidden] {
+  display: none;
+}
+
+/* کارت اصلی وضعیت فعلی آب‌وهوا */
+.current-card {
+  overflow: hidden;
+  padding: 26px;
+  border: 1px solid rgba(230, 235, 242, 0.9);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.current-top,
+.current-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.current-card h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.city-location {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.current-icon {
+  display: grid;
+  width: 88px;
+  height: 88px;
+  flex: 0 0 88px;
+  place-items: center;
+  border-radius: 24px;
+  background: #fff6df;
+  font-size: 3.2rem;
+}
+
+.current-main {
+  align-items: flex-end;
+  margin-top: 22px;
+}
+
+.weather-description {
+  margin: 0 0 2px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.temperature-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 0;
+  direction: ltr;
+  text-align: right;
+}
+
+.current-temperature {
+  font-size: clamp(3rem, 9vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -2px;
+}
+
+.temperature-unit {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 1.5rem;
+}
+
+.feels-like {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.feels-like strong {
+  color: #26364d;
+}
+
+.current-details {
+  display: flex;
+  gap: 12px;
+}
+
+.detail-item {
+  display: grid;
+  min-width: 112px;
+  gap: 3px;
+  justify-items: center;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fbfcff;
+}
+
+.detail-icon {
+  font-size: 1.2rem;
+}
+
+.detail-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.detail-item strong {
+  font-size: 1rem;
+}
+
+.updated-at {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* بخش پیش‌بینی و کارت‌های روزانه */
+.forecast-section {
+  padding: 22px;
+  border: 1px solid rgba(230, 235, 242, 0.9);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.forecast-heading {
+  margin-bottom: 16px;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.forecast-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 8px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: #fbfcff;
+  text-align: center;
+}
+
+.forecast-day {
+  color: #40516a;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.forecast-icon {
+  font-size: 1.8rem;
+}
+
+.forecast-description {
+  min-height: 22px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.forecast-temperatures {
+  display: flex;
+  gap: 7px;
+  direction: ltr;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.forecast-max {
+  color: #26364d;
+}
+
+.forecast-min {
+  color: #8b98aa;
+}
+
+.forecast-rain {
+  color: #5c7eaf;
+  font-size: 0.75rem;
+}
+
+/* پیام ابتدایی صفحه و پایین صفحه */
+.page-message {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.page-footer {
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+/* پنهان کردن برچسب‌هایی که فقط برای صفحه‌خوان هستند */
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* چیدمان مناسب نمایشگرهای باریک */
+@media (max-width: 700px) {
+  body {
+    padding: 26px 14px;
+  }
+
+  .forecast-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .current-main {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .current-details {
+    width: 100%;
+  }
+
+  .detail-item {
+    flex: 1;
+  }
+}
+
+/* چیدمان موبایل و جلوگیری از اسکرول افقی */
+@media (max-width: 600px) {
+  .search-panel,
+  .current-card,
+  .forecast-section {
+    padding: 18px;
+  }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-form button {
+    min-height: 46px;
+  }
+
+  .current-top {
+    align-items: flex-start;
+  }
+
+  .current-icon {
+    width: 68px;
+    height: 68px;
+    flex-basis: 68px;
+    border-radius: 19px;
+    font-size: 2.5rem;
+  }
+
+  .forecast-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .forecast-card {
+    padding: 13px 8px;
+  }
+}
+
+/* سازگاری با نمایشگرهای کوچک */
+@media (max-width: 360px) {
+  .page-header {
+    gap: 10px;
+  }
+
+  .brand-mark {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+
+  .current-details {
+    gap: 8px;
+  }
+
+  .detail-item {
+    min-width: 0;
+    padding: 10px 6px;
+  }
+}

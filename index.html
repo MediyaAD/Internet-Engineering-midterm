@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نمایش وضعیت فعلی آب‌وهوا و پیش‌بینی هفت روز آینده شهرها">
+  <title>آب‌وهوای شهر من</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="is-day">
+  <main class="page-container">
+    <header class="page-header">
+      <div class="brand-mark" aria-hidden="true">☀</div>
+      <div>
+        <p class="eyebrow">آب‌وهوای شهرها</p>
+        <h1>آب‌وهوای شهر من</h1>
+        <p class="header-description">وضعیت فعلی و پیش‌بینی هفت روز آینده</p>
+      </div>
+    </header>
+
+    <section class="search-panel" aria-labelledby="search-title">
+      <h2 id="search-title">جست‌وجوی شهر</h2>
+      <form id="search-form" class="search-form">
+        <label class="visually-hidden" for="city-input">نام شهر</label>
+        <input
+          id="city-input"
+          name="city"
+          type="search"
+          placeholder="نام شهر را وارد کنید؛ مثلاً تهران"
+          autocomplete="off"
+          required
+        >
+        <button id="search-button" type="submit">جست‌وجو</button>
+      </form>
+      <p id="search-message" class="message" role="status" aria-live="polite"></p>
+      <div id="search-results" class="search-results" aria-label="نتایج جست‌وجو"></div>
+    </section>
+
+    <section id="weather-section" class="weather-section" aria-live="polite" hidden>
+      <section class="current-card" aria-labelledby="current-title">
+        <div class="current-top">
+          <div>
+            <p class="section-kicker">وضعیت فعلی</p>
+            <h2 id="current-title">آب‌وهوای شهر</h2>
+            <p id="city-location" class="city-location"></p>
+          </div>
+          <div id="current-icon" class="current-icon" aria-hidden="true">☀️</div>
+        </div>
+
+        <div class="current-main">
+          <div>
+            <p id="current-description" class="weather-description">—</p>
+            <p class="temperature-line">
+              <span id="current-temperature" class="current-temperature">—</span>
+              <span class="temperature-unit">°C</span>
+            </p>
+            <p class="feels-like">دمای احساسی: <strong id="feels-like-temperature">—</strong> °C</p>
+          </div>
+          <div class="current-details">
+            <div class="detail-item">
+              <span class="detail-icon" aria-hidden="true">💧</span>
+              <span class="detail-label">رطوبت</span>
+              <strong id="humidity-value">—</strong>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon" aria-hidden="true">💨</span>
+              <span class="detail-label">سرعت باد</span>
+              <strong id="wind-value">—</strong>
+            </div>
+          </div>
+        </div>
+        <p id="updated-at" class="updated-at"></p>
+      </section>
+
+      <section class="forecast-section" aria-labelledby="forecast-title">
+        <div class="forecast-heading">
+          <div>
+            <p class="section-kicker">نگاهی به روزهای آینده</p>
+            <h2 id="forecast-title">پیش‌بینی هفت روز آینده</h2>
+          </div>
+        </div>
+        <div id="forecast-list" class="forecast-grid"></div>
+      </section>
+    </section>
+
+    <p id="page-message" class="page-message" role="status" aria-live="polite">
+      برای مشاهده وضعیت آب‌وهوا، نام یک شهر را جست‌وجو کنید.
+    </p>
+
+    <footer class="page-footer">
+      اطلاعات آب‌وهوا از سرویس Open-Meteo دریافت می‌شود.
+    </footer>
+  </main>
+</body>
+</html>
