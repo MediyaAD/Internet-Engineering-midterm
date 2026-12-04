@@ -231,6 +231,49 @@ body.is-night {
 }
 
 /* فاصله‌گذاری بخش اطلاعات آب‌وهوا */
+/* بخش شهرهای اخیراً مشاهده‌شده زیر فرم جست‌وجو */
+.recent-cities-section {
+  margin-top: 18px;
+}
+
+.recent-cities-section[hidden] {
+  display: none;
+}
+
+/* عنوان فهرست شهرهای اخیر */
+.recent-cities-section h3 {
+  margin: 0 0 10px;
+  color: var(--muted, #64748b);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* چیدمان منعطف دکمه‌های شهرهای اخیر */
+.recent-cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ظاهر دکمه‌های دسترسی سریع به شهرها */
+.recent-city-button {
+  border: 1px solid #dbe3ee;
+  border-radius: 999px;
+  padding: 8px 13px;
+  background: #f8fafc;
+  color: #334155;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* بازخورد دیداری هنگام قرار گرفتن نشانگر روی شهر */
+.recent-city-button:hover {
+  border-color: #7aa7df;
+  background: #edf5ff;
+}
+
 .weather-section {
   display: grid;
   gap: 24px;

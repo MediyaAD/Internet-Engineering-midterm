@@ -4,6 +4,8 @@ const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 const CACHE_KEY = "weatherCityCache";
 const CACHE_DURATION = 30 * 60 * 1000;
 const UNIT_KEY = "weatherTemperatureUnit";
+const RECENT_CITIES_KEY = "recentWeatherCities";
+const MAX_RECENT_CITIES = 5;
 
 // نگهداری واحد انتخاب‌شده و آخرین داده نمایش‌داده‌شده
 let temperatureUnit = localStorage.getItem(UNIT_KEY) === "F" ? "F" : "C";
@@ -17,6 +19,8 @@ const elements = {
   unitToggle: document.getElementById("unit-toggle"),
   searchMessage: document.getElementById("search-message"),
   searchResults: document.getElementById("search-results"),
+  recentCities: document.getElementById("recent-cities"),
+  recentCitiesSection: document.getElementById("recent-cities-section"),
   weatherSection: document.getElementById("weather-section"),
   pageMessage: document.getElementById("page-message"),
   cityLocation: document.getElementById("city-location"),
@@ -68,6 +72,7 @@ const weatherCodes = {
 elements.form.addEventListener("submit", handleSearch);
 elements.unitToggle.addEventListener("click", toggleTemperatureUnit);
 updateUnitButton();
+renderRecentCities();
 
 // بازیابی آخرین شهر ذخیره‌شده هنگام باز شدن صفحه
 window.addEventListener("DOMContentLoaded", restoreLastCity);
@@ -157,6 +162,9 @@ async function selectCity(city) {
     longitude: city.longitude,
     timezone: city.timezone || "auto"
   };
+
+  // شهر انتخاب‌شده را برای دسترسی سریع در جست‌وجوهای بعدی ثبت می‌کنیم.
+  saveRecentCity(selectedCity);
 
   const cachedData = getCachedData(selectedCity.id);
 
@@ -390,6 +398,53 @@ function saveCachedData(city, weather) {
   } catch (error) {
     // در صورت پر بودن حافظه مرورگر، نمایش اطلاعات همچنان ادامه پیدا می‌کند.
   }
+}
+
+// ذخیره حداکثر پنج شهر اخیر در حافظه مرورگر
+function saveRecentCity(city) {
+  try {
+    const savedCities = JSON.parse(localStorage.getItem(RECENT_CITIES_KEY) || "[]");
+    const updatedCities = [
+      city,
+      ...savedCities.filter((item) => String(item.id) !== String(city.id))
+    ].slice(0, MAX_RECENT_CITIES);
+
+    localStorage.setItem(RECENT_CITIES_KEY, JSON.stringify(updatedCities));
+    renderRecentCities(updatedCities);
+  } catch (error) {
+    // در صورت در دسترس نبودن حافظه مرورگر، عملکرد جست‌وجوی اصلی ادامه پیدا می‌کند.
+  }
+}
+
+// نمایش دکمه‌های شهرهای اخیر زیر فرم جست‌وجو
+function renderRecentCities(cities = null) {
+  if (!elements.recentCities) return;
+
+  let recentCities = cities;
+  if (!recentCities) {
+    try {
+      recentCities = JSON.parse(localStorage.getItem(RECENT_CITIES_KEY) || "[]");
+    } catch (error) {
+      recentCities = [];
+    }
+  }
+
+  if (!Array.isArray(recentCities)) recentCities = [];
+  elements.recentCities.replaceChildren();
+  elements.recentCitiesSection.hidden = !recentCities.length;
+
+  recentCities.forEach((city) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "recent-city-button";
+    button.textContent = [city.name, city.country].filter(Boolean).join("، ");
+    button.title = `نمایش آب‌وهوای ${city.name}`;
+    button.addEventListener("click", () => {
+      elements.input.value = city.name;
+      selectCity(city);
+    });
+    elements.recentCities.appendChild(button);
+  });
 }
 
 // بازیابی آخرین شهر و نمایش داده معتبر ذخیره‌شده یا دریافت اطلاعات تازه
