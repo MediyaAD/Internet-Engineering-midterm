@@ -20,6 +20,7 @@
         <h1>آب‌وهوای شهر من</h1>
         <p class="header-description">وضعیت فعلی و پیش‌بینی هفت روز آینده</p>
       </div>
+      <button id="unit-toggle" class="unit-toggle" type="button" aria-label="تبدیل واحد دما به فارنهایت">تبدیل به °F</button>
     </header>
 
     <section class="search-panel" aria-labelledby="search-title">
@@ -30,7 +31,7 @@
           id="city-input"
           name="city"
           type="search"
-          placeholder="نام شهر را وارد کنید؛ مثلاً تهران"
+          placeholder="نام شهر را وارد کنید؛ مثلاً تبریز"
           autocomplete="off"
           required
         >
@@ -56,9 +57,9 @@
             <p id="current-description" class="weather-description">—</p>
             <p class="temperature-line">
               <span id="current-temperature" class="current-temperature">—</span>
-              <span class="temperature-unit">°C</span>
+              <span id="current-temperature-unit" class="temperature-unit">°C</span>
             </p>
-            <p class="feels-like">دمای احساسی: <strong id="feels-like-temperature">—</strong> °C</p>
+            <p class="feels-like">دمای احساسی: <strong id="feels-like-temperature">—</strong> <span id="feels-like-unit">°C</span></p>
           </div>
           <div class="current-details">
             <div class="detail-item">

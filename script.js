@@ -3,12 +3,18 @@ const GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 const CACHE_KEY = "weatherCityCache";
 const CACHE_DURATION = 30 * 60 * 1000;
+const UNIT_KEY = "weatherTemperatureUnit";
+
+// نگهداری واحد انتخاب‌شده و آخرین داده نمایش‌داده‌شده
+let temperatureUnit = localStorage.getItem(UNIT_KEY) === "F" ? "F" : "C";
+let displayedWeather = null;
 
 // نگهداری عناصر صفحه برای دسترسی ساده‌تر در توابع
 const elements = {
   form: document.getElementById("search-form"),
   input: document.getElementById("city-input"),
   searchButton: document.getElementById("search-button"),
+  unitToggle: document.getElementById("unit-toggle"),
   searchMessage: document.getElementById("search-message"),
   searchResults: document.getElementById("search-results"),
   weatherSection: document.getElementById("weather-section"),
@@ -17,14 +23,16 @@ const elements = {
   currentIcon: document.getElementById("current-icon"),
   currentDescription: document.getElementById("current-description"),
   currentTemperature: document.getElementById("current-temperature"),
+  currentTemperatureUnit: document.getElementById("current-temperature-unit"),
   feelsLikeTemperature: document.getElementById("feels-like-temperature"),
+  feelsLikeUnit: document.getElementById("feels-like-unit"),
   humidityValue: document.getElementById("humidity-value"),
   windValue: document.getElementById("wind-value"),
   updatedAt: document.getElementById("updated-at"),
   forecastList: document.getElementById("forecast-list")
 };
 
-// نگاشت کدهای استاندارد جهانی آب‌وهوا به توضیح فارسی و نماد بر اساسجدول 1
+// نگاشت کدهای آب‌وهوا به توضیح فارسی و نماد بر اساس جدول 1
 const weatherCodes = {
   0: { description: "صاف", icon: "☀️" },
   1: { description: "کمی ابری", icon: "🌤️" },
@@ -56,8 +64,10 @@ const weatherCodes = {
   99: { description: "رعدوبرق و تگرگ شدید", icon: "⛈️" }
 };
 
-// ثبت رویداد ارسال فرم جست‌وجو
+// ثبت رویدادهای جست‌وجو و تغییر واحد دما
 elements.form.addEventListener("submit", handleSearch);
+elements.unitToggle.addEventListener("click", toggleTemperatureUnit);
+updateUnitButton();
 
 // بازیابی آخرین شهر ذخیره‌شده هنگام باز شدن صفحه
 window.addEventListener("DOMContentLoaded", restoreLastCity);
@@ -190,15 +200,27 @@ async function loadWeather(city) {
     renderWeather(city, weather, false);
     showSearchMessage("");
   } catch (error) {
-    showPageMessage("دریافت اطلاعات آب‌وهوا امکان‌پذیر نیست. لطفاً اتصال اینترنت را بررسی و دوباره تلاش کنید.", true);
-    showSearchMessage("دریافت اطلاعات آب‌وهوا ناموفق بود.", true);
+    // اگر درخواست ناموفق بود، در صورت وجود نسخه قبلی همان شهر آن را نمایش می‌دهیم.
+    const olderData = getCachedData(city.id);
+
+    if (olderData && olderData.weather) {
+      renderWeather(city, olderData.weather, true, true);
+      showPageMessage(
+        "ارتباط با سرویس برقرار نشد؛ اطلاعات ذخیره‌شده قبلی این شهر نمایش داده شده است.",
+        true
+      );
+      showSearchMessage("به دلیل مشکل ارتباط، داده قدیمی نمایش داده می‌شود.", true);
+    } else {
+      showPageMessage("دریافت اطلاعات آب‌وهوا امکان‌پذیر نیست. لطفاً اتصال اینترنت را بررسی و دوباره تلاش کنید.", true);
+      showSearchMessage("دریافت اطلاعات آب‌وهوا ناموفق بود.", true);
+    }
   } finally {
     setSearchLoading(false);
   }
 }
 
 // نمایش اطلاعات فعلی و پیش‌بینی هفت روزه در صفحه
-function renderWeather(city, weather, fromCache) {
+function renderWeather(city, weather, fromCache, isStale = false) {
   const current = weather.current;
   const currentCondition = getWeatherInfo(current.weather_code);
 
@@ -207,8 +229,8 @@ function renderWeather(city, weather, fromCache) {
     .join("، ");
   elements.currentIcon.textContent = currentCondition.icon;
   elements.currentDescription.textContent = currentCondition.description;
-  elements.currentTemperature.textContent = formatNumber(current.temperature_2m);
-  elements.feelsLikeTemperature.textContent = formatNumber(current.apparent_temperature);
+  displayedWeather = weather;
+  updateTemperatureDisplay(weather);
   elements.humidityValue.textContent = `${formatNumber(current.relative_humidity_2m)}٪`;
   elements.windValue.textContent = `${formatNumber(current.wind_speed_10m)} کیلومتر بر ساعت`;
 
@@ -219,13 +241,64 @@ function renderWeather(city, weather, fromCache) {
   const updateTime = current.time
     ? new Date(current.time).toLocaleString("fa-IR", { dateStyle: "short", timeStyle: "short" })
     : "";
-  elements.updatedAt.textContent = updateTime
-    ? `آخرین به‌روزرسانی: ${updateTime}${fromCache ? " (از حافظه موقت)" : ""}`
-    : "";
+  let updateLabel = "";
+  if (isStale) {
+    updateLabel = " — داده قدیمی (به‌روزرسانی ناموفق)";
+  } else if (fromCache) {
+    updateLabel = " — از حافظه موقت";
+  }
 
-  renderForecast(weather.daily);
+  elements.updatedAt.textContent = updateTime
+    ? `آخرین به‌روزرسانی: ${updateTime}${updateLabel}`
+    : (isStale ? "داده قدیمی (به‌روزرسانی ناموفق)" : "");
+
   elements.weatherSection.hidden = false;
   hidePageMessage();
+}
+
+// تبدیل مقدار دما بر اساس واحد انتخاب‌شده بدون درخواست دوباره از سرویس
+function convertTemperature(value) {
+  const numericValue = Number(value);
+  if (!Number.isFinite(numericValue)) return null;
+  return temperatureUnit === "F" ? (numericValue * 9 / 5) + 32 : numericValue;
+}
+
+// قالب‌بندی دمای فعلی، دمای احساسی و پیش‌بینی روزانه
+function formatTemperature(value) {
+  const convertedValue = convertTemperature(value);
+  return convertedValue === null ? "—" : formatNumber(convertedValue);
+}
+
+// به‌روزرسانی تمام دماهای صفحه با واحد انتخاب‌شده
+function updateTemperatureDisplay(weather) {
+  if (!weather) return;
+
+  const unitLabel = `°${temperatureUnit}`;
+  elements.currentTemperature.textContent = formatTemperature(weather.current.temperature_2m);
+  elements.feelsLikeTemperature.textContent = formatTemperature(weather.current.apparent_temperature);
+  elements.currentTemperatureUnit.textContent = unitLabel;
+  elements.feelsLikeUnit.textContent = unitLabel;
+  renderForecast(weather.daily);
+}
+
+// تغییر واحد دما و ذخیره انتخاب کاربر در مرورگر
+function toggleTemperatureUnit() {
+  temperatureUnit = temperatureUnit === "C" ? "F" : "C";
+  try {
+    localStorage.setItem(UNIT_KEY, temperatureUnit);
+  } catch (error) {
+    // تغییر واحد در همین نوبت نیز بدون ذخیره‌سازی قابل استفاده است.
+  }
+
+  updateUnitButton();
+  updateTemperatureDisplay(displayedWeather);
+}
+
+// نمایش واحد مقصد روی دکمه تبدیل
+function updateUnitButton() {
+  const nextUnit = temperatureUnit === "C" ? "F" : "C";
+  elements.unitToggle.textContent = `تبدیل به °${nextUnit}`;
+  elements.unitToggle.setAttribute("aria-label", `تبدیل واحد دما به ${nextUnit === "F" ? "فارنهایت" : "سلسیوس"}`);
 }
 
 // ساخت کارت‌های پیش‌بینی روزانه از داده‌های دریافتی
@@ -260,11 +333,11 @@ function renderForecast(daily) {
 
     const max = document.createElement("span");
     max.className = "forecast-max";
-    max.textContent = `${formatNumber(daily.temperature_2m_max[index])}°`;
+    max.textContent = `${formatTemperature(daily.temperature_2m_max[index])}°${temperatureUnit}`;
 
     const min = document.createElement("span");
     min.className = "forecast-min";
-    min.textContent = `${formatNumber(daily.temperature_2m_min[index])}°`;
+    min.textContent = `${formatTemperature(daily.temperature_2m_min[index])}°${temperatureUnit}`;
 
     temperatures.append(max, min);
 

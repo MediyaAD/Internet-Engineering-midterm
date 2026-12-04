@@ -12,7 +12,7 @@
   --shadow: 0 16px 45px rgba(35, 57, 87, 0.08);
 }
 
-/* یکسان‌سازی ابعاد عناصر */
+/* یکسان‌سازی اندازه‌گیری ابعاد عناصر */
 * {
   box-sizing: border-box;
 }
@@ -27,6 +27,7 @@ body {
   transition: background 0.25s ease;
 }
 
+/* تنظیمات ظاهری body.is-night */
 body.is-night {
   background: linear-gradient(145deg, #18263d, #25344d 55%, #34445e);
 }
@@ -37,7 +38,7 @@ body.is-night {
   margin: 0 auto;
 }
 
-/* چیدمان عنوان و ... بالای صفحه */
+/* چیدمان عنوان و نشان بالای صفحه */
 .page-header {
   display: flex;
   align-items: center;
@@ -45,6 +46,7 @@ body.is-night {
   margin-bottom: 28px;
 }
 
+/* تنظیمات ظاهری .brand-mark */
 .brand-mark {
   display: grid;
   width: 58px;
@@ -59,6 +61,7 @@ body.is-night {
 }
 
 .eyebrow,
+/* تنظیمات ظاهری .section-kicker */
 .section-kicker {
   margin: 0 0 4px;
   color: var(--primary);
@@ -66,16 +69,40 @@ body.is-night {
   font-weight: 700;
 }
 
+/* تنظیمات ظاهری .page-header h1 */
 .page-header h1 {
   margin: 0;
   font-size: clamp(1.55rem, 4vw, 2rem);
   font-weight: 800;
 }
 
+/* تنظیمات ظاهری .header-description */
 .header-description {
   margin: 4px 0 0;
   color: var(--muted);
   font-size: 0.92rem;
+}
+
+/* ظاهر دکمه تغییر واحد دما */
+.unit-toggle {
+  flex: 0 0 auto;
+  margin-right: auto;
+  padding: 10px 14px;
+  border: 1px solid #cbd9ed;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+/* بازخورد دیداری هنگام قرار گرفتن نشانگر روی دکمه واحد */
+.unit-toggle:hover {
+  border-color: var(--primary);
+  background: #f3f7ff;
 }
 
 /* ظاهر پنل جست‌وجوی شهر */
@@ -88,17 +115,20 @@ body.is-night {
 }
 
 .search-panel h2,
+/* تنظیمات ظاهری .forecast-heading h2 */
 .forecast-heading h2 {
   margin: 0;
   font-size: 1.15rem;
 }
 
+/* تنظیمات ظاهری .search-form */
 .search-form {
   display: flex;
   gap: 10px;
   margin-top: 14px;
 }
 
+/* تنظیمات ظاهری .search-form input */
 .search-form input {
   width: 100%;
   min-width: 0;
@@ -112,11 +142,13 @@ body.is-night {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* تنظیمات ظاهری .search-form input:focus */
 .search-form input:focus {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(40, 103, 199, 0.12);
 }
 
+/* تنظیمات ظاهری .search-form button */
 .search-form button {
   flex: 0 0 auto;
   padding: 0 24px;
@@ -130,10 +162,12 @@ body.is-night {
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
+/* تنظیمات ظاهری .search-form button:hover */
 .search-form button:hover {
   transform: translateY(-1px);
 }
 
+/* تنظیمات ظاهری .search-form button:disabled */
 .search-form button:disabled {
   cursor: wait;
   opacity: 0.55;
@@ -141,6 +175,7 @@ body.is-night {
 
 /* نمایش پیام‌های راهنما و خطا */
 .message,
+/* تنظیمات ظاهری .page-message */
 .page-message {
   min-height: 24px;
   margin: 10px 0 0;
@@ -149,6 +184,7 @@ body.is-night {
 }
 
 .message.error,
+/* تنظیمات ظاهری .page-message.error */
 .page-message.error {
   color: #c33f45;
 }
@@ -160,6 +196,7 @@ body.is-night {
   margin-top: 10px;
 }
 
+/* تنظیمات ظاهری .result-button */
 .result-button {
   display: flex;
   justify-content: space-between;
@@ -176,15 +213,18 @@ body.is-night {
   text-align: right;
 }
 
+/* تنظیمات ظاهری .result-button:hover */
 .result-button:hover {
   border-color: #9bb9e7;
   background: #f3f7ff;
 }
 
+/* تنظیمات ظاهری .result-name */
 .result-name {
   font-weight: 700;
 }
 
+/* تنظیمات ظاهری .result-location */
 .result-location {
   color: var(--muted);
   font-size: 0.82rem;
@@ -197,6 +237,7 @@ body.is-night {
   margin-top: 24px;
 }
 
+/* تنظیمات ظاهری .weather-section[hidden] */
 .weather-section[hidden] {
   display: none;
 }
@@ -212,6 +253,7 @@ body.is-night {
 }
 
 .current-top,
+/* تنظیمات ظاهری .current-main */
 .current-main {
   display: flex;
   justify-content: space-between;
@@ -219,17 +261,20 @@ body.is-night {
   gap: 20px;
 }
 
+/* تنظیمات ظاهری .current-card h2 */
 .current-card h2 {
   margin: 0;
   font-size: 1.35rem;
 }
 
+/* تنظیمات ظاهری .city-location */
 .city-location {
   margin: 5px 0 0;
   color: var(--muted);
   font-size: 0.9rem;
 }
 
+/* تنظیمات ظاهری .current-icon */
 .current-icon {
   display: grid;
   width: 88px;
@@ -241,17 +286,20 @@ body.is-night {
   font-size: 3.2rem;
 }
 
+/* تنظیمات ظاهری .current-main */
 .current-main {
   align-items: flex-end;
   margin-top: 22px;
 }
 
+/* تنظیمات ظاهری .weather-description */
 .weather-description {
   margin: 0 0 2px;
   color: var(--muted);
   font-weight: 600;
 }
 
+/* تنظیمات ظاهری .temperature-line */
 .temperature-line {
   display: flex;
   align-items: flex-start;
@@ -261,6 +309,7 @@ body.is-night {
   text-align: right;
 }
 
+/* تنظیمات ظاهری .current-temperature */
 .current-temperature {
   font-size: clamp(3rem, 9vw, 4.5rem);
   font-weight: 800;
@@ -268,27 +317,32 @@ body.is-night {
   letter-spacing: -2px;
 }
 
+/* تنظیمات ظاهری .temperature-unit */
 .temperature-unit {
   margin-top: 8px;
   color: var(--muted);
   font-size: 1.5rem;
 }
 
+/* تنظیمات ظاهری .feels-like */
 .feels-like {
   margin: 8px 0 0;
   color: var(--muted);
   font-size: 0.9rem;
 }
 
+/* تنظیمات ظاهری .feels-like strong */
 .feels-like strong {
   color: #26364d;
 }
 
+/* تنظیمات ظاهری .current-details */
 .current-details {
   display: flex;
   gap: 12px;
 }
 
+/* تنظیمات ظاهری .detail-item */
 .detail-item {
   display: grid;
   min-width: 112px;
@@ -300,19 +354,23 @@ body.is-night {
   background: #fbfcff;
 }
 
+/* تنظیمات ظاهری .detail-icon */
 .detail-icon {
   font-size: 1.2rem;
 }
 
+/* تنظیمات ظاهری .detail-label */
 .detail-label {
   color: var(--muted);
   font-size: 0.8rem;
 }
 
+/* تنظیمات ظاهری .detail-item strong */
 .detail-item strong {
   font-size: 1rem;
 }
 
+/* تنظیمات ظاهری .updated-at */
 .updated-at {
   margin: 20px 0 0;
   color: var(--muted);
@@ -328,16 +386,19 @@ body.is-night {
   box-shadow: var(--shadow);
 }
 
+/* تنظیمات ظاهری .forecast-heading */
 .forecast-heading {
   margin-bottom: 16px;
 }
 
+/* تنظیمات ظاهری .forecast-grid */
 .forecast-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 10px;
 }
 
+/* تنظیمات ظاهری .forecast-card */
 .forecast-card {
   display: flex;
   min-width: 0;
@@ -351,22 +412,26 @@ body.is-night {
   text-align: center;
 }
 
+/* تنظیمات ظاهری .forecast-day */
 .forecast-day {
   color: #40516a;
   font-size: 0.82rem;
   font-weight: 700;
 }
 
+/* تنظیمات ظاهری .forecast-icon */
 .forecast-icon {
   font-size: 1.8rem;
 }
 
+/* تنظیمات ظاهری .forecast-description */
 .forecast-description {
   min-height: 22px;
   color: var(--muted);
   font-size: 0.72rem;
 }
 
+/* تنظیمات ظاهری .forecast-temperatures */
 .forecast-temperatures {
   display: flex;
   gap: 7px;
@@ -375,25 +440,29 @@ body.is-night {
   font-weight: 700;
 }
 
+/* تنظیمات ظاهری .forecast-max */
 .forecast-max {
   color: #26364d;
 }
 
+/* تنظیمات ظاهری .forecast-min */
 .forecast-min {
   color: #8b98aa;
 }
 
+/* تنظیمات ظاهری .forecast-rain */
 .forecast-rain {
   color: #5c7eaf;
   font-size: 0.75rem;
 }
 
-/* پیام ابتدایی صفحه و پایین صفحه */
+/* پیام ابتدایی صفحه و پاصفحه */
 .page-message {
   margin-top: 18px;
   text-align: center;
 }
 
+/* تنظیمات ظاهری .page-footer */
 .page-footer {
   margin-top: 32px;
   color: var(--muted);
@@ -415,23 +484,28 @@ body.is-night {
 
 /* چیدمان مناسب نمایشگرهای باریک */
 @media (max-width: 700px) {
+/* تنظیمات ظاهری body */
   body {
     padding: 26px 14px;
   }
 
+/* تنظیمات ظاهری .forecast-grid */
   .forecast-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+/* تنظیمات ظاهری .current-main */
   .current-main {
     align-items: flex-start;
     flex-direction: column;
   }
 
+/* تنظیمات ظاهری .current-details */
   .current-details {
     width: 100%;
   }
 
+/* تنظیمات ظاهری .detail-item */
   .detail-item {
     flex: 1;
   }
@@ -439,24 +513,35 @@ body.is-night {
 
 /* چیدمان موبایل و جلوگیری از اسکرول افقی */
 @media (max-width: 600px) {
+  /* جای‌گیری دکمه واحد در سربرگ موبایل */
+  .unit-toggle {
+    align-self: flex-start;
+    margin-right: auto;
+  }
+
   .search-panel,
   .current-card,
+/* تنظیمات ظاهری .forecast-section */
   .forecast-section {
     padding: 18px;
   }
 
+/* تنظیمات ظاهری .search-form */
   .search-form {
     flex-direction: column;
   }
 
+/* تنظیمات ظاهری .search-form button */
   .search-form button {
     min-height: 46px;
   }
 
+/* تنظیمات ظاهری .current-top */
   .current-top {
     align-items: flex-start;
   }
 
+/* تنظیمات ظاهری .current-icon */
   .current-icon {
     width: 68px;
     height: 68px;
@@ -465,31 +550,37 @@ body.is-night {
     font-size: 2.5rem;
   }
 
+/* تنظیمات ظاهری .forecast-grid */
   .forecast-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+/* تنظیمات ظاهری .forecast-card */
   .forecast-card {
     padding: 13px 8px;
   }
 }
 
-/* سازگاری با نمایشگرهای کوچک */
+/* سازگاری با نمایشگرهای بسیار کوچک */
 @media (max-width: 360px) {
+/* تنظیمات ظاهری .page-header */
   .page-header {
     gap: 10px;
   }
 
+/* تنظیمات ظاهری .brand-mark */
   .brand-mark {
     width: 48px;
     height: 48px;
     flex-basis: 48px;
   }
 
+/* تنظیمات ظاهری .current-details */
   .current-details {
     gap: 8px;
   }
 
+/* تنظیمات ظاهری .detail-item */
   .detail-item {
     min-width: 0;
     padding: 10px 6px;
